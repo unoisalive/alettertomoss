@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 10s infinite ease-in-out;
+      opacity: 0.7;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); }
+      100% { transform: translateY(-10vh) rotate(45deg); }
+    }
+
+    /* Main card */
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      max-width: 420px;
+      margin: 15vh auto 10vh auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .teddy {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+    #yesBtn:hover { transform: scale(1.1); }
+
+    #noBtn {
+      position: absolute;
+      background: #ccc;
+      color: #333;
+      left: 60%;
+      top: 20px;
+    }
+
+    /* Letter page */
+    .letter-page {
+      display: none;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      text-align: center;
+    }
+    }
+
+    .letter {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 600px;
+      margin: 10vh auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    }
+
+    .letter h2 {
+      color: #ff4d6d;
+      margin-bottom: 20px;
+    }
+
+    .letter p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hearts -->
+  <script>
+    const heartContainer = document.createElement('div');
+    heartContainer.style.position = 'fixed';
+    heartContainer.style.top = 0;
+    heartContainer.style.left = 0;
+    heartContainer.style.width = '100%';
+    heartContainer.style.height = '100%';
+    heartContainer.style.pointerEvents = 'none';
+    document.body.appendChild(heartContainer);
+
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 6 + 's';
+      heart.style.opacity = Math.random();
+      heartContainer.appendChild(heart);
+    }
+  </script>
+
+  <!-- First Page -->
+  <div class="card" id="questionPage">
+    <div class="teddy">🧸💖</div>
+    <h1>Moss, will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💘</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+  </div>
+
+  <!-- Letter Page -->
+  <div class="letter-page" id="letterPage">
+    <div class="letter">
+      <div class="teddy">🧸💌</div>
+      <h2>Dear Moss,</h2>
+      <p>
+        July 27th, the day when I recived your first letter on slowly and then August 21st was the first time we talked on the call and then ahh i don't remember the date of the first video call, ig it was 28th August but yeahh all these dates are very special for me.
+        All those chats, calls, video calls, and time spent together have been the highlight of my days.
+        I was so happy that I have someone with whom i can share my thoughts, my talks, and anything i want to share. You said you have fellings for me, i was really happy cuz i also had feelings for you.
+        But I don't know what happened, you started ignoring me after that trip of yours, i tried to ask but it's okay if you don't wanna share.
+        Earlier i was like mad, but then i realised that i can't force someone to stay with me.
+        Even if you say no, it's okay because I still think you're amazing!
+      </p>
+      
+      <p>
+        Happy Valentine’s Day ❤️
+      </p>
+    
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const questionPage = document.getElementById('questionPage');
+    const letterPage = document.getElementById('letterPage');
+
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.random() * 80;
+      const y = Math.random() * 80;
+      noBtn.style.left = x + '%';
+      noBtn.style.top = y + '%';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      questionPage.style.display = 'none';
+      letterPage.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
